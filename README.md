@@ -35,3 +35,5 @@ Buka `style.css`, ubah nilai di `:root` (warna, font, jarak, radius).
 ## Cara online-kan (opsional)
 - **GitHub Pages:** upload semua file ke repo GitHub, lalu Settings, Pages, pilih branch `main` dan folder `/ (root)`.
 - **Netlify:** buka app.netlify.com/drop, lalu drag & drop seluruh folder.
+.
+
