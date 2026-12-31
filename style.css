@@ -1,0 +1,91 @@
+/* ==========================================================
+   STYLE.CSS - tampilan situs anniv
+   [EDIT DI SINI] ganti tema cukup ubah nilai di :root
+   ========================================================== */
+:root {
+  --warna-bg: #fff5f3;          /* latar halaman */
+  --warna-bg-2: #ffe3e0;        /* latar gradient */
+  --warna-kartu: #ffffff;       /* latar kartu/surat */
+  --warna-teks: #4a3338;        /* teks utama */
+  --warna-aksen: #d6667a;       /* tombol & judul */
+  --warna-aksen-gelap: #a8435a; /* hover tombol */
+  --font-judul: Georgia, "Times New Roman", serif;
+  --font-isi: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --jarak: 1.25rem;
+  --radius: 16px;
+  --bayangan: 0 6px 20px rgba(120, 50, 70, .15);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-isi);
+  color: var(--warna-teks);
+  background: linear-gradient(180deg, var(--warna-bg), var(--warna-bg-2));
+  line-height: 1.6;
+}
+[hidden] { display: none !important; }
+
+h1, h2 { font-family: var(--font-judul); color: var(--warna-aksen-gelap); }
+h2 { text-align: center; margin: 0 0 var(--jarak); }
+section { max-width: 900px; margin: 0 auto; padding: 2.5rem var(--jarak); }
+
+/* ---------- Hero ---------- */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: var(--jarak); }
+.hero h1 { font-size: clamp(2rem, 8vw, 4rem); margin: .2em 0; }
+.eyebrow { letter-spacing: .2em; text-transform: uppercase; font-size: .85rem; }
+.names { font-size: 1.2rem; }
+.counter { display: flex; gap: .75rem; margin: var(--jarak) 0; flex-wrap: wrap; justify-content: center; }
+.counter div { background: var(--warna-kartu); border-radius: var(--radius); box-shadow: var(--bayangan); padding: .8rem 1.1rem; min-width: 5.5rem; }
+.counter b { display: block; font-size: 1.8rem; font-family: var(--font-judul); color: var(--warna-aksen); }
+.hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- Tombol ---------- */
+.btn { background: var(--warna-aksen); color: #fff; border: 2px solid var(--warna-aksen); border-radius: 999px; padding: .7rem 1.5rem; font-size: 1rem; cursor: pointer; transition: background .25s, transform .25s; }
+.btn:hover { background: var(--warna-aksen-gelap); transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--warna-aksen-gelap); }
+.btn.ghost:hover { background: var(--warna-bg-2); }
+.btn.small { padding: .4rem 1rem; font-size: .9rem; }
+.btn.active { background: var(--warna-aksen); color: #fff; }
+
+/* ---------- Kartu & kertas ---------- */
+.cards { display: grid; gap: var(--jarak); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--warna-kartu); border-radius: var(--radius); box-shadow: var(--bayangan); padding: var(--jarak); }
+.card h3 { margin: 0 0 .3rem; font-family: var(--font-judul); color: var(--warna-aksen); }
+.card .detail { margin-top: .6rem; max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.card.open .detail { max-height: 600px; }
+.card button.toggle { all: unset; cursor: pointer; display: block; width: 100%; }
+.paper { background: var(--warna-kartu); border-radius: var(--radius); box-shadow: var(--bayangan); padding: var(--jarak); white-space: pre-line; margin: var(--jarak) 0 0; }
+.switch { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Galeri polaroid ---------- */
+.polaroids { display: grid; gap: var(--jarak); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.polaroid { background: #fff; padding: .7rem .7rem 1rem; box-shadow: var(--bayangan); cursor: pointer; border: 0; text-align: center; transition: transform .3s; font: inherit; color: inherit; }
+.polaroid:nth-child(odd)  { transform: rotate(-2deg); }
+.polaroid:nth-child(even) { transform: rotate(2deg); }
+.polaroid:hover { transform: rotate(0) scale(1.04); }
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.polaroid small { display: block; opacity: .7; }
+
+/* ---------- Secret ---------- */
+#secret { text-align: center; }
+.secret-row { display: flex; gap: .5rem; justify-content: center; }
+.secret-row input { padding: .5rem 1rem; border-radius: 999px; border: 2px solid var(--warna-aksen); font-size: 1rem; }
+#memory { text-align: center; }
+
+/* ---------- Lightbox ---------- */
+.lightbox { position: fixed; inset: 0; background: rgba(30, 10, 15, .85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: var(--jarak); z-index: 10; }
+.lightbox figure { margin: 0; max-width: 700px; text-align: center; color: #fff; }
+.lightbox img { max-width: 100%; max-height: 70vh; border: 8px solid #fff; }
+footer { text-align: center; padding: 2rem; opacity: .7; }
+
+/* ---------- Animasi masuk ---------- */
+.fade-in { animation: muncul .8s ease both; }
+@keyframes muncul { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

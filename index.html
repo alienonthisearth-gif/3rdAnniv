@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anniversary ke-3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Semua teks diisi otomatis dari SITE_CONFIG di script.js. Biasanya kamu TIDAK perlu edit file ini. -->
+
+  <!-- HERO / OPENING -->
+  <header class="hero" id="hero">
+    <p class="eyebrow" id="heroEyebrow"></p>
+    <h1 id="heroTitle"></h1>
+    <p class="names" id="heroNames"></p>
+    <div class="counter" id="counter" aria-live="polite"></div>
+    <div class="hero-actions">
+      <button class="btn" id="openBtn">Buka Halaman</button>
+      <button class="btn ghost" id="musicBtn" hidden>🎵 Musik: mati</button>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA (tersembunyi sampai tombol dibuka) -->
+  <main id="content" hidden>
+    <section id="timeline">
+      <h2>Three Years of Us</h2>
+      <div class="cards" id="timelineList"></div>
+    </section>
+
+    <section id="letter">
+      <h2>Short Letter</h2>
+      <div class="switch" role="tablist">
+        <button class="btn small active" data-mode="back">Looking Back</button>
+        <button class="btn small ghost" data-mode="ahead">Looking Ahead</button>
+        <button class="btn small ghost" id="copyBtn">Copy <Textarea:cols></Textarea:cols></button>
+      </div>
+      <article class="paper" id="letterBox"></article>
+    </section>
+
+    <section id="gallery">
+      <h2>Our Gallery</h2>
+      <div class="polaroids" id="galleryGrid"></div>
+    </section>
+
+    <section id="memory">
+      <h2>Tiny Promises</h2>
+      <button class="btn" id="quoteBtn">Reveal a promise ⋆.˚˖࿔ ࣪</button>
+      <blockquote class="paper" id="quoteBox">Click the button above ⟢</blockquote>
+    </section>
+
+    <section id="songs">
+      <h2>Our Songs</h2>
+      <div class="cards" id="songList"></div>
+    </section>
+
+    <section id="secret">
+      <h2>Secret Note</h2>
+      <p id="secretHint"></p>
+      <div class="secret-row">
+        <input id="secretInput" type="text" placeholder="Input code..." aria-label="Kode rahasia">
+        <button class="btn small" id="secretBtn">Open</button>
+      </div>
+      <p class="paper" id="secretMsg" hidden></p>
+    </section>
+
+    <footer id="footerText"></footer>
+  </main>
+
+  <!-- Lightbox foto -->
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="btn small" id="lbClose">Close ✕</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
